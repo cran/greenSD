@@ -369,12 +369,12 @@ specified area/point of inerest</h1>
 </div>
 <div id="by-coordinates-point" class="section level3">
 <h3>By coordinates (point)</h3>
-<pre class="r"><code>gs &lt;- greenSD::get_gsdc(location = c(-83.10215 42.38342), year = 2022)</code></pre>
+<pre class="r"><code>gs &lt;- greenSD::get_gsdc(location = c(-83.10215, 42.38342), year = 2022)</code></pre>
 </div>
 <div id="by-uid-and-time-range" class="section level3">
 <h3>By UID and time range</h3>
 <pre class="r"><code># check UID 
-greenSD::check_available_cities()
+greenSD::check_available_urban()
 gs &lt;- greenSD::get_gsdc(UID = 1825, year = 2022, time = c(&quot;03-01&quot;, &quot;09-01&quot;))</code></pre>
 </div>
 </div>
@@ -387,6 +387,41 @@ gs &lt;- greenSD::get_gsdc(UID = 1825, year = 2022, time = c(&quot;03-01&quot;, 
 <div id="get-land-cover-data-from-esa-worldcover-10m-dataset" class="section level3">
 <h3>Get land cover data from ESA WorldCover 10m dataset</h3>
 <pre class="r"><code>lc &lt;- greenSD::get_esa_wc(place = &#39;Detroit&#39;, datatype = &quot;landcover&quot;)</code></pre>
+</div>
+</div>
+<div id="download-sentinel-2-10m-land-useland-cover-time-series" class="section level1">
+<h1>Download Sentinel-2 10m Land Use/Land Cover Time Series</h1>
+<p>The <code>datatype = &quot;lulc&quot;</code> option retrieves annual 9-class
+land use/land cover maps from the <a href="https://www.impactobservatory.com/maps-for-good/">Impact
+Observatory Sentinel-2 10m LULC Time Series</a>, hosted on a public AWS
+S3 bucket (no authentication required). Annual maps are available from
+2017 to 2025, with a new year added each January.</p>
+<p>The 9 land cover classes are: Water (1), Trees (2), Flooded
+Vegetation (4), Crops (5), Built Area (7), Bare Ground (8), Snow/Ice
+(9), Clouds (10), Rangeland (11).</p>
+<div id="get-lulc-data-by-place-name" class="section level3">
+<h3>Get LULC data by place name</h3>
+<pre class="r"><code>lulc &lt;- greenSD::get_esa_wc(place = &#39;Detroit&#39;, datatype = &quot;lulc&quot;, year = 2023)</code></pre>
+</div>
+<div id="get-lulc-data-by-bounding-box" class="section level3">
+<h3>Get LULC data by bounding box</h3>
+<pre class="r"><code>lulc &lt;- greenSD::get_esa_wc(
+  bbox = c(-83.272828, 42.343950, -83.218926, 42.379719),
+  datatype = &quot;lulc&quot;,
+  year = 2023
+)</code></pre>
+</div>
+<div id="compare-land-cover-change-across-years" class="section level3">
+<h3>Compare land cover change across years</h3>
+<pre class="r"><code>lulc_2017 &lt;- greenSD::get_esa_wc(place = &#39;Detroit&#39;, datatype = &quot;lulc&quot;, year = 2017)
+lulc_2023 &lt;- greenSD::get_esa_wc(place = &#39;Detroit&#39;, datatype = &quot;lulc&quot;, year = 2023)
+
+# Stack and compare
+lulc_change &lt;- c(lulc_2017, lulc_2023)
+names(lulc_change) &lt;- c(&quot;LULC_2017&quot;, &quot;LULC_2023&quot;)
+
+# Simple pixel-level change map
+change_map &lt;- lulc_2023 - lulc_2017</code></pre>
 </div>
 </div>
 <div id="retrieve-sentinel-2-l2a-images-and-compute-ndvi" class="section level1">
@@ -416,7 +451,7 @@ samples</h1>
 locations within a city boundary.</p>
 <pre class="r"><code>boundary &lt;- greenSD::check_urban_boundary(uid = 1825, plot = FALSE)
 samples &lt;- sf::st_sample(boundary, size = 50)
-gs_samples &lt;- greenSD::sample_values(samples, year = 2022)</code></pre>
+gs_samples &lt;- greenSD::sample_values(samples, time = 2022)</code></pre>
 </div>
 <div id="visualize-seasonal-greenspace-dynamics-as-an-animated-gif" class="section level1">
 <h1>Visualize Seasonal Greenspace Dynamics as an Animated GIF</h1>

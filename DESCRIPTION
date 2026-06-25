@@ -1,7 +1,7 @@
 Package: greenSD
 Type: Package
 Title: Access and Analyze Global GreenSpace Spatial Data
-Version: 0.1.1
+Version: 0.2.0
 Authors@R: c(
     person(
       given = "Xiaohao",
@@ -30,10 +30,10 @@ VignetteBuilder: knitr
 Imports: terra, maptiles, sf, future, furrr, purrr, nominatimlite,
         utils, cli, dsmSearch, rstac, landscapemetrics, magick, aws.s3,
         dplyr, tidyr, stringr, tibble, grDevices, rlang
-RoxygenNote: 7.3.2
+RoxygenNote: 7.3.3
 NeedsCompilation: no
-Packaged: 2025-10-26 23:24:16 UTC; xiaohaoyang
+Packaged: 2026-06-24 18:53:59 UTC; yangxiaohao
 Author: Xiaohao Yang [aut, cre, cph]
 Maintainer: Xiaohao Yang <xiaohaoy111@gmail.com>
 Repository: CRAN
-Date/Publication: 2025-10-30 19:50:02 UTC
+Date/Publication: 2026-06-25 11:00:23 UTC
