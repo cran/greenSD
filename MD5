@@ -1,7 +1,7 @@
-0aaa592d138783eb78f31295170be23d *DESCRIPTION
+06d3238fd0f9fe877b7dd9cfb6a443a7 *DESCRIPTION
 e3aae4f339d6e367899e961eedfc7fc4 *NAMESPACE
 a00f63508cb0b13443c26b46ea5473af *R/analysis.R
-978f79b161766ada10ae942e752f5d63 *R/core.R
+a0547a1408a15dda80f318d180e8e9b4 *R/core.R
 092ccda9fc5728543449999ad630d66b *R/sysdata.rda
 075d5b252470c48e34484aa71d002b22 *R/utils.R
 6faf724f4014e8191d0131b75cbc6e2d *R/zzz.R
@@ -10,16 +10,16 @@ a00f63508cb0b13443c26b46ea5473af *R/analysis.R
 acc01e28cdaa440052da21494fea0871 *inst/doc/data_analysis.R
 f5d611e612eacd2f6725a2d34dff8c83 *inst/doc/data_analysis.Rmd
 13a28026acae8d4231fffa6cc8720834 *inst/doc/data_analysis.html
-dd42b88210d9d965b8392931d28c6b9f *inst/doc/get_data.R
-cb4e3365c1b7e2606a58355604b1e2b1 *inst/doc/get_data.Rmd
-b5cbb508a3a5805c5147b657f40aff34 *inst/doc/get_data.html
+e0cac03f23bcb22c499b319a6c9c1b38 *inst/doc/get_data.R
+b2531de6986b98881dd9c9a35d2ceb5c *inst/doc/get_data.Rmd
+fd74c2f9d5f81ae5d8bca7096c013a6d *inst/doc/get_data.html
 f4cc40bd9e0166e2219912ba95befc48 *inst/extdata/detroit_gs.tif
 353838587d5644754428455be9cfbad9 *man/check_available_urban.Rd
 c770d725e60941a4515ddafa5ca5cacc *man/check_urban_boundary.Rd
 12176c99c6cd7931f41536e37cc5f84f *man/compute_exposure.Rd
 a4db909d5f1212ab1a53ea7f7f7d74b3 *man/compute_morphology.Rd
 75655c27232da02b5e9fc5e9816dc7de *man/get_band_index_by_time.Rd
-d57b715e3651aadcdb157ed19c8db4c6 *man/get_esa_wc.Rd
+dc8b1f46709a50fd3c9a3d0f58297cfa *man/get_esa_wc.Rd
 c57b4d9a1e808399cae6c1c98be47ed9 *man/get_gsdc.Rd
 13ac9f2c570e87cd20bdad1770e408c6 *man/get_s2a_ndvi.Rd
 71beba7f535c03156b72cbd144cedd7c *man/get_tile_green.Rd
@@ -31,4 +31,4 @@ c160e6444115309694bb453e996db036 *tests/testthat.R
 61a7710dc5783d83b8e0413fcc1b4985 *tests/testthat/test-core.R
 5503ce548303e4e3302ae5690fd14f2d *tests/testthat/test-utils.R
 f5d611e612eacd2f6725a2d34dff8c83 *vignettes/data_analysis.Rmd
-cb4e3365c1b7e2606a58355604b1e2b1 *vignettes/get_data.Rmd
+b2531de6986b98881dd9c9a35d2ceb5c *vignettes/get_data.Rmd

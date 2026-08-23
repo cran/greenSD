@@ -23,12 +23,12 @@ e.g. ("1600 Pennsylvania Ave NW, Washington") or a vector of addresses
 (c("Madrid", "Barcelona")).}
 
 \item{datatype}{character. One of \code{"landcover"}, \code{"ndvi"}, or \code{"lulc"}.
-\code{"landcover"} and \code{"ndvi"} retrieve ESA WorldCover data (years 2020-2021).
-\code{"lulc"} retrieves the Sentinel-2 10m LULC Time Series (years 2017-2025).}
+\code{"landcover"} and \code{"ndvi"} retrieve ESA WorldCover data (years 2020–2021).
+\code{"lulc"} retrieves the Sentinel-2 10m LULC Time Series (years 2017–2024).}
 
 \item{year}{numeric. The year of interest. For \code{"landcover"} and \code{"ndvi"}:
 \code{2020} or \code{2021} (default \code{2021}). For \code{"lulc"}: an integer from \code{2017}
-to \code{2025}.}
+to \code{2024}.}
 
 \item{mask}{logical (optional). Default is \code{TRUE}. If \code{TRUE}, masks the
 raster data using the given \code{bbox} or \code{place}.}
@@ -52,8 +52,8 @@ using a bounding box or place name.
 \details{
 The \code{"lulc"} datatype retrieves the Impact Observatory Sentinel-2 10m
 Land Use/Land Cover Time Series from the public AWS open data bucket
-(\code{s3://io-10m-annual-lulc}, no authentication required). New annual maps
-are released each January, so coverage currently extends to 2025. The 9
+(\verb{s3://io-10m-annual-lulc}, no authentication required). New annual maps
+are released each January, so coverage currently extends to 2024. The 9
 classes are:
 1 = Water, 2 = Trees, 4 = Flooded vegetation, 5 = Crops,
 7 = Built area, 8 = Bare ground, 9 = Snow/ice, 10 = Clouds,
@@ -75,6 +75,7 @@ result <- get_esa_wc(
   year = 2022
 )
 }
+
 }
 \references{
 Zanaga, D., Van De Kerchove, R., De Keersmaecker, W., Souverijns, N.,

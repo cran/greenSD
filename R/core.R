@@ -203,10 +203,10 @@ get_gsdc <- function(bbox = NULL, place = NULL, location = NULL, UID = NULL,
 #' (c("Madrid", "Barcelona")).
 #' @param datatype character. One of `"landcover"`, `"ndvi"`, or `"lulc"`.
 #' `"landcover"` and `"ndvi"` retrieve ESA WorldCover data (years 2020–2021).
-#' `"lulc"` retrieves the Sentinel-2 10m LULC Time Series (years 2017–2025).
+#' `"lulc"` retrieves the Sentinel-2 10m LULC Time Series (years 2017–2024).
 #' @param year numeric. The year of interest. For `"landcover"` and `"ndvi"`:
 #' `2020` or `2021` (default `2021`). For `"lulc"`: an integer from `2017`
-#' to `2025`.
+#' to `2024`.
 #' @param mask logical (optional). Default is `TRUE`. If `TRUE`, masks the
 #' raster data using the given `bbox` or `place`.
 #' @param quiet logical. Whether show progress bars for some process.
@@ -220,7 +220,7 @@ get_gsdc <- function(bbox = NULL, place = NULL, location = NULL, UID = NULL,
 #' The `"lulc"` datatype retrieves the Impact Observatory Sentinel-2 10m
 #' Land Use/Land Cover Time Series from the public AWS open data bucket
 #' (`s3://io-10m-annual-lulc`, no authentication required). New annual maps
-#' are released each January, so coverage currently extends to 2025. The 9
+#' are released each January, so coverage currently extends to 2024. The 9
 #' classes are:
 #' 1 = Water, 2 = Trees, 4 = Flooded vegetation, 5 = Crops,
 #' 7 = Built area, 8 = Bare ground, 9 = Snow/ice, 10 = Clouds,
@@ -276,8 +276,8 @@ get_esa_wc <- function(bbox = NULL, place = NULL,
       stop("`year` has to be 2020 or 2021 for ESA WorldCover 'landcover' and 'ndvi' data.")
     }
   } else if (datatype == "lulc") {
-    if (!as.numeric(year) %in% 2017:2025) {
-      stop("`year` has to be between 2017 and 2025 for Sentinel-2 LULC Time Series data.")
+    if (!as.numeric(year) %in% 2017:2024) {
+      stop("`year` has to be between 2017 and 2024 for Sentinel-2 LULC Time Series data.")
     }
   }
 
@@ -342,16 +342,17 @@ get_esa_wc <- function(bbox = NULL, place = NULL,
     }, add = TRUE)
 
     for (i in seq_len(n_items)) {
-      # resolve the href: prefer "data" asset, fall back to first available
+      # resolve the href: "supercell" is the asset key for io-10m-annual-lulc;
+      # fall back to first available asset if key changes in future versions
       assets <- features[[i]]$assets
-      href <- if (!is.null(assets$data$href)) {
-        assets$data$href
+      href <- if (!is.null(assets$supercell$href)) {
+        assets$supercell$href
       } else {
         assets[[1]]$href
       }
-      # convert s3:// URI to HTTPS if needed (bucket is public, no-sign)
+      # convert s3:// URI to HTTPS if needed (href is usually already HTTPS)
       href <- sub("^s3://io-10m-annual-lulc/",
-                  "https://s3.us-west-2.amazonaws.com/io-10m-annual-lulc/",
+                  "https://io-10m-annual-lulc.s3.us-west-2.amazonaws.com/",
                   href)
       temp_tif <- tempfile(fileext = ".tif")
       utils::download.file(href, temp_tif, mode = "wb", quiet = quiet)
